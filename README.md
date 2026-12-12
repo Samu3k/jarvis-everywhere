@@ -9,8 +9,8 @@
 Un progetto per portare un assistente vocale open-source in ogni stanza,
 con Home Assistant e strumenti di produttività al centro.
 
-![Stato: concept e demo](https://img.shields.io/badge/stato-concept_%26_demo-00F2C3?style=for-the-badge&labelColor=1B2327)
-![Home Assistant: integrazione prevista](https://img.shields.io/badge/Home_Assistant-previsto-38BDF8?style=for-the-badge&labelColor=1B2327)
+![Stato: prototipo locale](https://img.shields.io/badge/stato-prototipo_locale-00F2C3?style=for-the-badge&labelColor=1B2327)
+![Home Assistant: integrato](https://img.shields.io/badge/Home_Assistant-integrato-38BDF8?style=for-the-badge&labelColor=1B2327)
 ![Coming Soon](https://img.shields.io/badge/release-coming_soon-00D2FF?style=for-the-badge&labelColor=1B2327)
 
 ### [↗ Esplora il sito e prova la demo](https://samu3k.github.io/jarvis-everywhere/)
@@ -19,7 +19,7 @@ con Home Assistant e strumenti di produttività al centro.
 
 ![JARVIS Everywhere — Jarvis On Every. Jarvis For Every.](social-preview.jpg)
 
-[La visione](#la-visione) · [Cosa esiste oggi](#cosa-esiste-oggi) · [Roadmap](#roadmap) · [Contribuire](#contribuire)
+[Stato del progetto](#stato-del-progetto) · [La visione](#la-visione) · [Cosa esiste oggi](#cosa-esiste-oggi) · [Roadmap](#roadmap) · [Contribuire](#contribuire)
 
 <sub>Unico sviluppatore: <a href="https://github.com/Samu3k">Samu3k</a> · Nome repository: <code>jarvis-everywhere</code></sub>
 
@@ -27,7 +27,26 @@ con Home Assistant e strumenti di produttività al centro.
 
 ---
 
-> **PROGETTO IN SVILUPPO.** Unico sviluppatore: **Samu3k**. Questa repository presenta la visione di JARVIS e una demo frontend simulata. Il motore vocale, il collegamento reale a Home Assistant e i servizi di produttività sono ancora da implementare.
+> **Prototipo locale in prova · 12 dicembre 2026**  
+> Samu3k sta provando JARVIS con un primo satellite. Questa repository pubblica contiene il sito e il playground simulato. Il software del prototipo domestico resta separato.
+
+## Stato del progetto
+
+[Diario sul sito](https://samu3k.github.io/jarvis-everywhere/#journal) · [Storico degli aggiornamenti](https://github.com/Samu3k/jarvis-everywhere/commits/main/)
+
+| Area | Stato al 12 dicembre 2026 | Prossima verifica |
+| --- | --- | --- |
+| Voce | Trascrizione, conversazione e risposta in italiano in prova | Misurare il tempo dalla fine della domanda al primo audio della risposta |
+| Home Assistant | Primo satellite collegato | Verificare un comando vocale fino alla conferma dell’azione |
+| Musica | Radio e musica riprodotte sul satellite | Provare pausa e ripresa dalla dashboard |
+| Dashboard | Prima bozza interattiva aperta sul tablet | Verificare orologio e stato della riproduzione |
+| Multiroom | In programma | Controllare dove arriva la risposta con due punti voce |
+
+Lo stato viene aggiornato a mano. Il sito pubblico non interroga Home Assistant.
+
+### Prima misura da raccogliere
+
+Ripetere le stesse richieste in condizioni comparabili. Separare il primo avvio dalle prove successive e riportare numero di prove, mediana e tempo peggiore. I risultati sono ancora da raccogliere.
 
 ## La visione
 
@@ -37,7 +56,7 @@ Immagina di entrare in salotto, in cucina o in studio e dire soltanto:
 
 Nessuna app da cercare, nessuna interfaccia da aprire. L’obiettivo è avere punti voce distribuiti nelle stanze e un assistente centrale capace di interpretare le richieste, usare gli strumenti giusti e rispondere dove ti trovi.
 
-Home Assistant è il punto di partenza per la domotica. Musica, bozze email e task più articolati estenderanno l’esperienza oltre il controllo della casa.
+Home Assistant è il punto di partenza per la domotica. La musica è già disponibile sul primo satellite. Le bozze email restano un obiettivo futuro.
 
 **JARVIS** è il nome dell’assistente. **Jarvis Everywhere** esprime la direzione del progetto: renderlo presente e utile in tutta la casa.
 
@@ -54,6 +73,8 @@ Home Assistant è il punto di partenza per la domotica. Musica, bozze email e ta
 Questi esempi descrivono l’obiettivo. La demo sul sito ne simula alcuni, senza eseguire azioni reali.
 
 ## Cosa esiste oggi
+
+### Sito e playground pubblico
 
 - Landing page responsive in **un unico `index.html`**, con CSS e JavaScript integrati.
 - Interfaccia scura con accenti verde acqua/ciano, nucleo animato e anelli orbitali.
@@ -94,27 +115,6 @@ Hey Jarvis, relax evening in the bedroom
 
 La temperatura accettata dalla demo va da 16 a 30 °C. Puoi scegliere una stanza dall’interfaccia o nominarla nel comando. Le bozze sono esempi predefiniti, non testi generati a partire da richieste libere.
 
-## Architettura proposta
-
-```text
-Punti voce nelle stanze
-        │
-        ▼
-Richiamo «Hei Jarvis» + riconoscimento vocale
-        │
-        ▼
-Assistente centrale: interpretazione e instradamento
-        │
-        ├── Home Assistant → dispositivi, clima, scene
-        ├── Musica → integrazione da scegliere
-        └── Produttività → bozze email e strumenti futuri
-        │
-        ▼
-Risposta vocale nella stanza di origine
-```
-
-Questo è uno schema di progetto, non uno stack già implementato. Restano da scegliere hardware dei punti voce, wake word engine, riconoscimento e sintesi vocale, modello AI, protocolli e servizi esterni. Il comportamento locale o cloud e la gestione dei dati saranno documentati insieme a queste scelte.
-
 ## Roadmap
 
 ### 01 — Presentazione e demo
@@ -130,16 +130,18 @@ Questo è uno schema di progetto, non uno stack già implementato. Restano da sc
 
 ### 02 — Primo prototipo reale
 
-- [ ] Scegliere e documentare lo stack voce.
-- [ ] Collegare un ambiente di test a Home Assistant.
+- [x] Preparare il primo prototipo vocale.
+- [x] Collegare il primo satellite a Home Assistant.
+- [x] Riprodurre radio e musica sul satellite.
+- [ ] Confrontare la latenza vocale al primo avvio e nelle prove successive.
 - [ ] Completare il percorso voce → intento → azione → risposta.
-- [ ] Validare un primo punto voce in una stanza.
+- [ ] Verificare la dashboard sul tablet con i dispositivi reali.
 - [ ] Definire autenticazione, autorizzazioni e gestione dei dati.
 
 ### 03 — Multiroom e produttività
 
 - [ ] Gestire punti voce e risposte in più stanze.
-- [ ] Integrare la riproduzione musicale.
+- [ ] Scegliere la stanza di riproduzione tra più satelliti.
 - [ ] Aggiungere strumenti per preparare bozze email.
 - [ ] Richiedere conferma prima dell’eventuale invio di messaggi.
 - [ ] Documentare installazione, configurazione e compatibilità hardware.
@@ -164,7 +166,7 @@ Riferimento: [documentazione ufficiale di GitHub Pages](https://docs.github.com/
 
 ### Collegamenti del progetto
 
-| Destinazione | Indirizzo previsto |
+| Destinazione | Indirizzo |
 | --- | --- |
 | Repository | https://github.com/Samu3k/jarvis-everywhere |
 | Sito | https://samu3k.github.io/jarvis-everywhere/ |
@@ -174,7 +176,7 @@ Riferimento: [documentazione ufficiale di GitHub Pages](https://docs.github.com/
 
 Gli indirizzi `REPOSITORY` e `DISCORD_URL` si trovano nello script integrato in `index.html`. Quando cambi un indirizzo, aggiorna anche gli `href` espliciti e i collegamenti in questo README. Per una nuova destinazione del sito, aggiorna inoltre canonical e metadati Open Graph.
 
-## Struttura iniziale
+## Struttura della repository
 
 ```text
 jarvis-everywhere/
